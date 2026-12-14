@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evaluating Vision-Language Models as Human-Aligned Observers for Robot Motion Legibility in Manipulation · HRI 2027</title>
+  <meta name="description" content="Can vision-language models predict which goal people infer from partial robot motion? Explore 5,796 judgments from 322 participants and try four examples from the study.">
+  <link rel="canonical" href="https://evalegibility-vlm.github.io/">
+  <meta name="citation_title" content="Evaluating Vision-Language Models as Human-Aligned Observers for Robot Motion Legibility in Manipulation">
+  <meta name="citation_author" content="Qingxiang Wang">
+  <meta name="citation_author" content="Takeshi Watanabe">
+  <meta name="citation_author" content="Yota Toguchi">
+  <meta name="citation_author" content="Yoshimitsu Aoki">
+  <meta name="citation_conference_title" content="2027 ACM/IEEE International Conference on Human-Robot Interaction">
+  <meta name="citation_publication_date" content="2027">
+  <meta name="citation_doi" content="10.1145/3833868.3874459">
+  <meta property="og:title" content="Evaluating Vision-Language Models as Human-Aligned Observers for Robot Motion Legibility in Manipulation">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://evalegibility-vlm.github.io/">
+  <meta property="og:image" content="https://evalegibility-vlm.github.io/media/c-vlm.jpg">
+  <meta property="og:image:alt" content="A robot reaching toward several numbered objects. A white-to-green line shows its motion so far.">
+  <link rel="icon" href="mark.svg">
+  <link rel="preload" href="font/Geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
+  <symbol id="file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8m-8 4h5"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="data" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8.5" ry="3.5"/><path d="M3.5 5.5v13c0 4.7 17 4.7 17 0v-13m-17 6.5c0 4.7 17 4.7 17 0"/></symbol>
+  <symbol id="cite" viewBox="0 0 24 24"><path d="M9 4C4 4 10 12 3 12c7 0 1 8 6 8m6-16c5 0-1 8 6 8-7 0-1 8-6 8"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M6 4h3v16H6zM15 4h3v16h-3z" fill="currentColor"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap header-inner">
+    <a class="brand" href="#top"><img src="mark.svg" width="34" height="34" alt="">VLMs as Observers</a>
+    <button id="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Navigation"><svg><use href="#menu"/></svg></button>
+    <nav id="nav" aria-label="Page sections">
+      <a href="#study">Study</a>
+      <a href="#method">Method</a>
+      <a href="#examples">Examples</a>
+      <a href="#results">Results</a>
+      <a href="#citation">Citation</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero wrap" aria-labelledby="paper-title">
+    <h1 id="paper-title">Evaluating <span>Vision-Language</span> Models<br> as <span class="focus">Human-Aligned Observers</span> for<br> <span>Robot Motion Legibility</span> <span>in Manipulation</span></h1>
+    <div class="authors"><span>Qingxiang Wang<sup>1</sup></span><span>Takeshi Watanabe<sup>2</sup></span><span>Yota Toguchi<sup>2</sup></span><span>Yoshimitsu Aoki<sup>1</sup></span></div>
+    <div class="affiliations"><span><sup>1</sup> Keio University</span><span><sup>2</sup> Panasonic Connect Co., Ltd.</span></div>
+    <div class="actions">
+      <a class="button primary" href="#study"><svg><use href="#file"/></svg>Paper</a>
+      <span class="button pending"><svg><use href="#code"/></svg>Code <small>Coming soon</small></span>
+      <span class="button pending"><svg><use href="#data"/></svg>Dataset <small>Coming soon</small></span>
+      <a class="button" href="#citation"><svg><use href="#cite"/></svg>BibTeX</a>
+    </div>
+  </section>
+
+  <section id="study" class="wrap comparison" aria-labelledby="alignment-title">
+    <figure class="scene">
+      <img src="media/figure1.svg" width="645" height="775" alt="The gripper moves down and to the left. Blue and green circles mark Goal 2, the shared human and VLM choice. An orange circle marks the intended Goal 4.">
+    </figure>
+    <div>
+      <h2 id="alignment-title">Can a VLM predict how people read robot motion?</h2>
+      <p>The robot is reaching for object 4. After seeing the first quarter of the movement, 90% of viewers expected it to pick up object 2. A vision-language model (VLM) also chose 2.</p>
+      <dl class="judgments">
+        <div><dt>Human observers</dt><dd><b>Goal 2</b><span>90% of responses</span></dd></div>
+        <div><dt>VLM observer</dt><dd><b>Goal 2</b><span>80% probability</span></dd></div>
+        <div><dt>Geometric observer</dt><dd><b>Goal 4</b><span>37.2% probability</span></dd></div>
+      </dl>
+      <p class="insight">The model missed the intended goal but predicted how people would interpret the motion.</p>
+    </div>
+  </section>
+
+  <section class="reading block" id="method">
+    <h2>Why does legibility matter for collaboration?</h2>
+    <p class="lead">Imagine reaching for object 2 yourself. If you think the robot is about to pick it up, you might pull your hand back. The robot could pick up object 4 perfectly and still interrupt your work.</p>
+    <p>Task success alone misses that interruption. <strong>Motion legibility</strong> captures how early people can tell what a robot is doing and what goal it intends to achieve. Recognizing that intent early can help people coordinate their next move with the robot and work together more efficiently.</p>
+    <p>We can ask people to watch a movement and infer the goal. But each time a developer changes how the robot moves, the new trajectories need fresh judgments. Repeating a user study for every change is costly.</p>
+    <h2>Could a VLM help evaluate new motions?</h2>
+    <p>We built an observer that uses a pretrained VLM to predict how people will interpret a partial movement. The model can use clues such as what the gripper is holding and which objects could receive it, alongside the direction of motion.</p>
+    <figure class="method-figure">
+      <img src="media/figure3.svg" alt="The VLM receives a frame with a gripper path and image coordinates. It explains its choice and assigns a probability to each numbered goal. In this example, Goal 5 receives 65%."/>
+      <figcaption>The observer chooses the goal with the highest probability.</figcaption>
+    </figure>
+    <p>To test the observer, we collected <strong>5,796 judgments from 322 people</strong> on 540 clips of simulated picking and placing. Each video stopped after 25%, 50%, or 75% of the movement. Participants chose the goal they thought the robot intended.</p>
+    <p>The model saw the final frame of that same clip with the gripper’s path drawn on it. We also supplied the gripper’s position and velocity and the locations of candidate goals at ten points during the observed motion.</p>
+  </section>
+
+  <section id="examples" class="tint">
+    <div class="wrap block">
+      <div class="example-head">
+        <h2>Which goal would you choose?</h2>
+        <div class="switch" id="cases" role="group" aria-label="Select a clip">
+          <button aria-pressed="true" aria-label="Example a" data-case="a">A</button>
+          <button aria-pressed="false" aria-label="Example b" data-case="b">B</button>
+          <button aria-pressed="false" aria-label="Example c" data-case="c">C</button>
+          <button aria-pressed="false" aria-label="Example d" data-case="d">D</button>
+        </div>
+      </div>
+      <p class="guide">Watch the partial motion and choose the robot’s action and goal. Then compare your choice with the study participants’ judgments and the models’ predictions.</p>
+      <div class="demo">
+        <div>
+          <div class="sample">
+            <video id="example-video" poster="media/a.jpg" src="media/a.mp4" controls muted playsinline preload="auto" aria-label="A gripper carrying a can moves up, then to the right."></video>
+            <img id="example-image" src="media/a-vlm.jpg" alt="" hidden>
+          </div>
+          <div class="views switch" role="group" aria-label="Input representation">
+            <button id="human-view" aria-pressed="true">Human video</button>
+            <button id="vlm-view" aria-pressed="false">VLM image</button>
+          </div>
+        </div>
+        <div class="choice">
+          <p id="clip-progress">Example A · Partial motion</p>
+          <h3 id="action-question">What is the robot doing?</h3>
+          <div class="action-choices" role="group" aria-labelledby="action-question">
+            <button data-action="pick" aria-pressed="false" aria-controls="target">Reaching to pick up an object</button>
+            <button data-action="place" aria-pressed="false" aria-controls="target">Placing the object it is holding</button>
+          </div>
+          <p id="hint">H marks the object in the gripper.</p>
+          <div id="target" hidden>
+            <h3 id="question">What is the robot’s intended goal?</h3>
+            <div id="goals" role="group" aria-labelledby="question"></div>
+          </div>
+          <div id="feedback" aria-live="polite"></div>
+          <button id="advance" class="text-link" hidden>Next example <svg><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <noscript>Enable JavaScript to choose a goal and compare judgments.</noscript>
+    </div>
+  </section>
+
+  <section class="wrap block results" id="results">
+    <h2>How closely did the model agree with people?</h2>
+    <p class="result-lead">We counted a match whenever an observer chose a goal that received the most votes from viewers. In the opening example, choosing object 2 counts as agreement, even though the robot was reaching for object 4.</p>
+    <p class="metric">Gemini Robotics ER2 matched the group in <strong>71.0%</strong> of comparisons. A geometric observer (Dragan) that uses the path and the locations of the goals matched it in <strong>53.7%</strong>. Individual participants agreed with the rest of their group <strong>82.8%</strong> of the time.</p>
+    <details class="metric">
+      <summary>How does matched leave-one-out agreement work?</summary>
+      <p>Imagine ten people watching the same clip. We set one person’s answer aside and look at the other nine votes. We then check whether that person and the model each picked a goal with the most votes among those nine. All goals tied for first count. Each viewer takes a turn so that the model and the person are always compared with the same group.</p>
+    </details>
+    <figure class="results-figure">
+      <img src="media/figure4.svg" width="518" height="110" alt="Human, VLM and geometric observers compared by overall agreement, observation progress and mean trajectory legibility across three viewpoints.">
+      <span class="panels" role="img" aria-label="Human, VLM and geometric observers compared by overall agreement, observation progress and mean trajectory legibility across three viewpoints.">
+        <svg viewBox="155 0 208 17"><image href="media/figure4.svg" width="518.4" height="110.13"/></svg>
+        <svg viewBox="0 18 142 92.13"><image href="media/figure4.svg" width="518.4" height="110.13"/></svg>
+        <svg viewBox="142 18 134 92.13"><image href="media/figure4.svg" width="518.4" height="110.13"/></svg>
+        <svg viewBox="276 18 242.4 92.13"><image href="media/figure4.svg" width="518.4" height="110.13"/></svg>
+      </span>
+      <figcaption>Figure 4. Agreement with human goal choices and trajectory legibility by viewpoint.</figcaption>
+    </figure>
+    <div class="findings">
+      <div>
+        <h3>When did the VLM help most?</h3>
+        <p>After just <strong>25% of the motion</strong>, ER2 agreed with people in 59.2% of comparisons, versus 28.6% for the geometric observer. This was the largest gap. Later, as the robot approached its goal, both observers agreed with people more often.</p>
+      </div>
+      <div>
+        <h3>Which paths were easier to read?</h3>
+        <p>Across front, side, and top views, people and ER2 ranked the three motion conditions in the same order on average. Both gave the highest legibility scores to legible paths, followed by efficient paths and then ambiguous paths.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block paths" id="trajectories">
+    <h2>When does the target become clear?</h2>
+    <p class="guide">A model and a person can agree even when both miss the goal. To measure <strong>legibility</strong>, we now ask how early they can identify the robot’s <strong>intended goal</strong>.</p>
+    <p class="guide">Compare three paths to the same target. Start at 25%, then try 50% and 75% to see when the paths become equally easy to read.</p>
+    <figure id="motion" aria-label="Compare judgments of the same goal along three paths">
+      <div class="checkpoints">
+        <div class="switch" role="group" aria-label="Manipulation stage">
+          <button data-stage="pick" aria-pressed="true">Pick</button>
+          <button data-stage="place" aria-pressed="false">Place</button>
+        </div>
+        <div class="switch" role="group" aria-label="Motion shown at judgment">
+          <button data-stop="25" aria-pressed="true">25%</button>
+          <button data-stop="50" aria-pressed="false">50%</button>
+          <button data-stop="75" aria-pressed="false">75%</button>
+        </div>
+        <span id="actual-goal" aria-live="polite">Intended goal · Pudding box (3)</span>
+      </div>
+      <div class="films">
+        <figure>
+          <video muted playsinline preload="metadata" aria-label="Legible motion" data-motion="legible" poster="media/pick-legible-25.jpg" src="media/pick-legible-25.mp4"></video>
+          <figcaption><svg viewBox="0 0 31 21"><path d="M3 16C5 0 13 13 27 4"/><circle cx="3" cy="16" r="2"/><circle cx="27" cy="4" r="2"/></svg>Legible</figcaption>
+        </figure>
+        <figure>
+          <video muted playsinline preload="metadata" aria-label="Efficient motion" data-motion="efficient" poster="media/pick-efficient-25.jpg" src="media/pick-efficient-25.mp4"></video>
+          <figcaption><svg viewBox="0 0 31 21"><path d="M3 16L27 4"/><circle cx="3" cy="16" r="2"/><circle cx="27" cy="4" r="2"/></svg>Efficient</figcaption>
+        </figure>
+        <figure>
+          <video muted playsinline preload="metadata" aria-label="Ambiguous motion" data-motion="ambiguous" poster="media/pick-ambiguous-25.jpg" src="media/pick-ambiguous-25.mp4"></video>
+          <figcaption><svg viewBox="0 0 31 21"><path d="M3 16C9 -13 22 35 27 4"/><circle cx="3" cy="16" r="2"/><circle cx="27" cy="4" r="2"/></svg>Ambiguous</figcaption>
+        </figure>
+      </div>
+      <div class="transport">
+        <button id="play-all" aria-label="Play all three trajectories"><svg><use href="#play"/></svg><span>Play all</span></button>
+        <input type="range" min="0" max="25" value="25" step="1" aria-label="Observed motion progress" id="scrub">
+        <output for="scrub" id="progress">25%</output>
+      </div>
+      <figcaption id="comparison-text">Each clip stops at a study judgment point. The white-to-green line shows the path we overlaid for the VLM.</figcaption>
+      <div class="clip-scores" aria-live="polite">
+        <h3 id="stop-title">At 25% of the motion</h3>
+        <table aria-labelledby="stop-title">
+          <thead><tr><td></td><th scope="col">Legible</th><th scope="col">Efficient</th><th scope="col">Ambiguous</th></tr></thead>
+          <tbody>
+            <tr id="human-scores"><th scope="row">People who chose the intended goal</th><td>7 of 10</td><td>1 of 11</td><td>1 of 11</td></tr>
+            <tr id="model-scores"><th scope="row">ER2 probability for that goal</th><td>85%</td><td>55%</td><td>25%</td></tr>
+          </tbody>
+        </table>
+        <p id="takeaway"></p>
+      </div>
+    </figure>
+    <p class="guide">These are individual clips from one scene. The numbers on the objects can change between clips. The task and target stay the same within each set of three.</p>
+    <div class="path-conclusion">
+      <h3>From a single judgment to a whole trajectory</h3>
+      <p>At each point, the human score is the share of viewers who chose the intended goal. The model score is the probability ER2 gave that goal. We averaged each set of three scores, giving more weight to earlier judgments so that a path scores higher when its goal becomes clear sooner.</p>
+      <p>Across <strong>180 trajectories</strong>, legibility scores derived from human responses were positively correlated with those derived from ER2’s goal probabilities (Spearman’s <strong>ρ = 0.513</strong>, 95% CI [0.305, 0.674]).</p>
+    </div>
+  </section>
+  <section class="tint" id="policy-design">
+    <div class="reading block">
+      <h2>What does this mean for robot policy design?</h2>
+      <p class="lead">All four VLMs we tested agreed with human consensus on the robot’s goal more often than the geometric observer did. The VLM observer’s advantage was most pronounced early in the motion.</p>
+      <p class="lead">These findings support further research on using VLMs for preliminary comparisons of motion legibility across robot policies. Human studies remain essential for final validation.</p>
+      <h3>Limitations</h3>
+      <p>Our study covered ten simulated scenes with fixed cameras. How well the results transfer to new scenes, real robots, or moving viewpoints remains open. We collected no demographic data, so we could not assess how participants’ backgrounds affected their judgments.</p>
+      <p>People watched videos. The VLM received a single frame with a trajectory overlay and geometric data. These differences may have affected the agreement we measured.</p>
+    </div>
+  </section>
+
+  <section id="citation" class="wrap block">
+    <div class="cite-heading">
+      <h2>Citation</h2>
+      <button class="button" id="copy-bib"><svg><use href="#copy"/></svg><span aria-live="polite">Copy BibTeX</span></button>
+    </div>
+    <pre><code id="bib">@inproceedings{wang2027legibility,
+  title = {Evaluating Vision-Language Models as Human-Aligned Observers for Robot Motion Legibility in Manipulation},
+  author = {Wang, Qingxiang and Watanabe, Takeshi and Toguchi, Yota and Aoki, Yoshimitsu},
+  booktitle = {Proceedings of the 2027 ACM/IEEE International Conference on Human-Robot Interaction},
+  year = {2027},
+  publisher = {Association for Computing Machinery},
+  doi = {10.1145/3833868.3874459}
+}</code></pre>
+  </section>
+</main>
+<footer class="wrap"><span>HRI 2027 · Santa Clara, California</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
